@@ -3,18 +3,20 @@ package com.example.paneduardjavaeerk1.Controller;
 import com.example.paneduardjavaeerk1.Entity.Student;
 import com.example.paneduardjavaeerk1.Service.StudentService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/students")
 public class StudentController {
 
     private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -42,5 +44,4 @@ public class StudentController {
     public void delete(@PathVariable Long id) {
         studentService.delete(id);
     }
-
 }

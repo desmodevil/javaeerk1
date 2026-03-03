@@ -3,16 +3,18 @@ package com.example.paneduardjavaeerk1.Controller;
 import com.example.paneduardjavaeerk1.Entity.StudentCard;
 import com.example.paneduardjavaeerk1.Service.StudentCardService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/students/{studentId}/card")
 public class StudentCardController {
 
     private final StudentCardService cardService;
+
+    public StudentCardController(StudentCardService cardService) {
+        this.cardService = cardService;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

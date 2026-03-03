@@ -5,7 +5,6 @@ import com.example.paneduardjavaeerk1.Exception.BusinessValidationException;
 import com.example.paneduardjavaeerk1.Exception.ConflictException;
 import com.example.paneduardjavaeerk1.Exception.NotFoundException;
 import com.example.paneduardjavaeerk1.Repository.StudentRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,17 +13,20 @@ import java.time.Period;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class StudentService {
 
     private final StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
 
     @Transactional
     public Student create(Student s) {
         if (studentRepository.existsByEmail(s.getEmail())) {
             throw new ConflictException("Email already exists: " + s.getEmail());
         }
-        validateAge16Plus(s.getBirthDate()); // бизнес-валидация
+        validateAge16Plus(s.getBirthDate()); // business validation (2-й вид)
         return studentRepository.save(s);
     }
 
